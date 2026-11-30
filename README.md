@@ -14,7 +14,7 @@ Cada evento contém a participação de um ou mais artistas, cada artista possui
 
 2. Esquema Conceitual - Modelo Entidade Relacionamento
 
-[Modelo Relacional - Clone da Ticketmaster](modelo_relacional.png)
+[Modelo Relacional - Clone da Ticketmaster](diagrams/modelo_relacional.png)
 
 3. Esquema Lógico Relacional
 
