@@ -1,0 +1,8 @@
+import postgres from "postgres";
+import { env } from "./env/index.js";
+
+const { DATABASE_URL } = env
+
+const sql = postgres(DATABASE_URL, { ssl: 'require' })
+
+export { sql }

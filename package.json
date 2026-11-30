@@ -1,0 +1,24 @@
+{
+  "name": "ticketmaster",
+  "version": "1.0.0",
+  "description": "1. Texto Conceitual do Domínio",
+  "main": "app.ts",
+  "scripts": {
+    "test": "echo 'Testing App...\n'",
+    "app": "npx tsx app.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "postgres": "^4.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
