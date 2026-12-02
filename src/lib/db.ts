@@ -1,5 +1,5 @@
 import postgres from "postgres";
-import { env } from "./env/index.js";
+import { env } from "../env/index.js";
 
 const { DATABASE_URL } = env
 

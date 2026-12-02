@@ -2,7 +2,7 @@ CREATE TABLE clientes (
     codigo_cliente  SERIAL    NOT NULL,
     email      	    CHAR(32)  NOT NULL,
     senha 			TEXT      NOT NULL,
-    nome 			CHAR(96)  NOT NULL,
+    nome 			CHAR(32)  NOT NULL,
 	data_nascimento TIMESTAMP NOT NULL,
 	PRIMARY KEY (codigo_cliente)
 );
@@ -27,12 +27,12 @@ CREATE TABLE organizadores (
 CREATE TABLE eventos (
 	codigo_evento      SERIAL    NOT NULL,
 	titulo             CHAR(32)  NOT NULL,
-	descricao          CHAR(256) NOT NULL,
+	descricao          CHAR(128) NOT NULL,
 	data_evento        DATE      NOT NULL,
 	horario_evento     TIME      NOT NULL,
 	classificacao      INT		 NOT NULL,
-	pais               CHAR(32)  NOT NULL,
-	cidade             CHAR(32)  NOT NULL,
+	pais               CHAR(16)  NOT NULL,
+	cidade             CHAR(16)  NOT NULL,
 	rua            	   CHAR(32)  NOT NULL,
 	numero             INT       NOT NULL,
 	codigo_organizador INT       NOT NULL,
@@ -55,7 +55,7 @@ CREATE TABLE ingressos (
 
 CREATE TABLE artistas (
 	codigo_artista	SERIAL NOT NULL,
-	nome			CHAR(96),
+	nome			CHAR(32),
 	cpf				CHAR(11),
 	cnpj			CHAR(14),
 	data_nascimento TIMESTAMP,

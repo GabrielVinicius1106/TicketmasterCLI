@@ -1,6 +1,7 @@
-import { read } from "node:fs";
-import { read_int } from "./src/io.js";
-import { theme } from "./src/theme.js";
+import { read_int } from "./src/lib/io.js";
+import { theme } from "./src/lib/theme.js";
+import { insert_interface } from "./src/services/insert_interface.js";
+import { list_interface } from "./src/services/list_interface.js";
 
 async function main(){
 
@@ -10,13 +11,17 @@ async function main(){
 
         console.log(theme.output_bold(" --- Ticketmaster CLI ---"))
         console.log()
-        console.log(theme.output_bold(" 1 - LISTAR     REGISTROS"))
-        console.log(theme.output_bold(" 2 - CRIAR      REGISTROS"))
-        console.log(theme.output_bold(" 3 - ATUALIZAR  REGISTROS"))
-        console.log(theme.output_bold(" 4 - DELETAR    REGISTROS"))
+        console.log(theme.output_bold(" 1 - LISTAR REGISTROS"))
+        console.log(theme.output_bold(" 2 - CRIAR REGISTROS"))
+        console.log(theme.output_bold(" 3 - ATUALIZAR REGISTROS"))
+        console.log(theme.output_bold(" 4 - DELETAR REGISTROS"))
         console.log();
-        console.log(theme.output_bold(" 0 - SAIR"))
+        console.log(theme.success(" 5 - OPÇÕES EXTRAS"))
+        console.log();
+        console.log(theme.error(" 0 - SAIR"))
 
+        console.log();
+        console.log(" ----------------------------------- ");
         console.log();
         
         const n: number = await read_int("Insira uma opção >>")
@@ -30,20 +35,14 @@ async function main(){
                 console.clear()
                 console.log()
                 console.log(theme.output(" --- Aplicação Finalizada --- "))
-                return
+                return 0
 
             case 1: 
-                console.clear();
-                console.log(" --- Listar Registros ---");
-                console.log()
-                a = await read_int(" Pressione ENTER para CONTINUAR")
+                await list_interface()
                 break;
 
             case 2: 
-                console.clear();
-                console.log(" --- Criar Registros ---");
-                console.log();
-                a = await read_int(" Pressione ENTER para CONTINUAR")
+                await insert_interface()
                 break;
 
             case 3: 
@@ -59,7 +58,13 @@ async function main(){
                 console.log();
                 a = await read_int(" Pressione ENTER para CONTINUAR")
                 break;
-                
+
+            case 5:
+                console.clear();
+                console.log(" --- Opções Extras ---");
+                console.log();
+                a = await read_int(" Pressione ENTER para CONTINUAR")
+                break;
 
             default: 
                 continue
