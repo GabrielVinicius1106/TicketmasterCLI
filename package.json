@@ -12,7 +12,9 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "chalk": "^6.0.1",
     "dotenv": "^18.0.10",
+    "inquirer": "^14.3.1",
     "postgres": "^4.2.0",
     "zod": "^4.6.7"
   },
