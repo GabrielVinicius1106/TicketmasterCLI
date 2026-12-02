@@ -391,7 +391,7 @@ INSERT INTO apresentacoes (codigo_artista, codigo_evento, data_apresentacao, hor
 -- 9) Ed Sheeran Acoustic Night
 (11,  9, '2027-08-14', '21:00'),
 -- 10) Global Pop Weekend (2 dias)
-(12, 10, '2027-09-11', '21:00'),   -- Billie Eilish (dia 1)
+(12, 10, '2027-09-12', '19:00'),   -- Billie Eilish (dia 1)
 (13, 10, '2027-09-12', '20:30'),   -- Bruno Mars    (dia 2)
 (14, 10, '2027-09-12', '22:30'),   -- The Weeknd    (dia 2)
 -- 11) Samba e Pagode na Praca
