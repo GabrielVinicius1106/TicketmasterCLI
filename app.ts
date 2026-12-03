@@ -1,7 +1,9 @@
-import { read_int } from "./src/lib/io.js";
+import { read_number } from "./src/lib/io.js";
 import { theme } from "./src/lib/theme.js";
+import { delete_interface } from "./src/services/delete_interface.js";
+import { extra_options } from "./src/services/extra_options.js";
 import { insert_interface } from "./src/services/insert_interface.js";
-import { list_interface } from "./src/services/list_interface.js";
+import { select_interface } from "./src/services/list_interface.js";
 
 async function main(){
 
@@ -13,10 +15,9 @@ async function main(){
         console.log()
         console.log(theme.output_bold(" 1 - LISTAR REGISTROS"))
         console.log(theme.output_bold(" 2 - CRIAR REGISTROS"))
-        console.log(theme.output_bold(" 3 - ATUALIZAR REGISTROS"))
-        console.log(theme.output_bold(" 4 - DELETAR REGISTROS"))
+        console.log(theme.output_bold(" 3 - DELETAR REGISTROS"))
         console.log();
-        console.log(theme.success(" 5 - OPÇÕES EXTRAS"))
+        console.log(theme.success(" 4 - OPÇÕES EXTRAS"))
         console.log();
         console.log(theme.error(" 0 - SAIR"))
 
@@ -24,7 +25,7 @@ async function main(){
         console.log(" ----------------------------------- ");
         console.log();
         
-        const n: number = await read_int("Insira uma opção >>")
+        const n: number = await read_number("Insira uma opção >>")
 
         let a: number
 
@@ -34,11 +35,13 @@ async function main(){
             case 0:
                 console.clear()
                 console.log()
-                console.log(theme.output(" --- Aplicação Finalizada --- "))
+                console.log(theme.output_bold(" ------------------------ "))
+                console.log(theme.output_bold(" | APLICATIVO ENCERRADO | "))
+                console.log(theme.output_bold(" ------------------------ "))
                 return 0
 
             case 1: 
-                await list_interface()
+                await select_interface()
                 break;
 
             case 2: 
@@ -46,24 +49,11 @@ async function main(){
                 break;
 
             case 3: 
-                console.clear();
-                console.log(" --- Atualizar Registros ---");
-                console.log();
-                a = await read_int(" Pressione ENTER para CONTINUAR")
+                await delete_interface()
                 break;
 
-            case 4: 
-                console.clear();
-                console.log(" --- Excluir Registros ---");
-                console.log();
-                a = await read_int(" Pressione ENTER para CONTINUAR")
-                break;
-
-            case 5:
-                console.clear();
-                console.log(" --- Opções Extras ---");
-                console.log();
-                a = await read_int(" Pressione ENTER para CONTINUAR")
+            case 4:
+                await extra_options()
                 break;
 
             default: 

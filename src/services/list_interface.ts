@@ -1,4 +1,4 @@
-import { read_int } from "../lib/io.js";
+import { read_number } from "../lib/io.js";
 import { theme } from "../lib/theme.js";
 import { Apresentacoes } from "../repositories/apresentacoes.js";
 import { Artistas } from "../repositories/artistas.js";
@@ -8,7 +8,7 @@ import { Ingressos } from "../repositories/ingressos.js";
 import { Organizadores } from "../repositories/organizadores.js";
 import { Pedidos } from "../repositories/pedidos.js";
 
-export async function list_interface(){
+export async function select_interface(){
 
     while(true){
         console.clear();
@@ -29,7 +29,7 @@ export async function list_interface(){
         console.log(" ----------------------------------- ");
         console.log();
         
-        const n: number = await read_int("Insira uma opção >>")
+        const n: number = await read_number("Insira uma opção >>")
     
         switch(n){
     

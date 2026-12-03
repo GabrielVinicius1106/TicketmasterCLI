@@ -1,0 +1,1 @@
+export const brlFormatter = new Intl.NumberFormat("PT-BR", { style: 'currency', currency: "BRL" })
