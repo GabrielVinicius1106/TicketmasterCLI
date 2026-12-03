@@ -111,7 +111,10 @@ export class Organizadores {
                         
                         // Deleta os Ingressos dos Eventos
                         await tx`DELETE FROM ingressos WHERE codigo_evento IN (SELECT codigo_evento FROM eventos WHERE codigo_organizador IN ${tx(codigos_organizador)});`
-            
+                        
+                        // Deleta as Apresentações dos Eventos
+                        await tx`DELETE FROM apresentacoes WHERE codigo_evento IN (SELECT codigo_evento FROM eventos WHERE codigo_organizador IN ${tx(codigos_organizador)});`
+
                         // Deleta Todos os Eventos criado(s) pelo(s) Organizador(s)
                         await tx`DELETE FROM eventos WHERE codigo_organizador IN ${tx(codigos_organizador)};`
                         

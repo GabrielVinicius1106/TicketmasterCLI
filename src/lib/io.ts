@@ -386,7 +386,7 @@ export async function checkbox_pedidos(message: string | void){
     }
 
     const res: Pedido[] = await sql`SELECT p.codigo_pedido, c.nome FROM pedidos p
-                                    JOIN clientes c ON (c.codigo_cliente = p.codigo_pedido)
+                                    JOIN clientes c ON (c.codigo_cliente = p.codigo_cliente)
                                     ORDER BY c.nome;`;
 
     let choices: Choice[] = []
