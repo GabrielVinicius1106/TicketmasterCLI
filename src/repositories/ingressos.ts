@@ -84,13 +84,13 @@ export class Ingressos {
 
         const codigo_evento = await select_eventos(" Selecione o Evento: ")
 
-        const preco         : number = await read_number(" Insira o Preço do Ingresso: ")
-        const numero_assento: number = await read_number(" Insira o Número do Assento (se houver): ")
+        const preco          = await read_number(" Insira o Preço do Ingresso: ")
+        const numero_assento = await read_number(" Insira o Número do Assento (se houver): ")
 
-        const setor      : string = await read_string(" Insira o Setor para o Evento: ")
-        const data_compra: string = await read_string(" Insira a Data de Compra (se houver): ")
+        const setor       = await read_string(" Insira o Setor para o Evento: ")
+        const data_compra = await read_string(" Insira a Data de Compra (se houver): ")
 
-        const codigo_pedido: number | null = await select_pedidos(" Selecione o Comprador ou Nenhum: ")
+        const codigo_pedido = await select_pedidos(" Selecione o Comprador ou Nenhum: ")
 
         console.log();
         
@@ -107,6 +107,10 @@ export class Ingressos {
         } catch(e: any) {
 
             console.log(theme.error(" Algo de errado ocorreu! Tente novamente! "));
+
+            console.log();
+
+            console.log(theme.error(` ${e.message}`));
 
         }
 

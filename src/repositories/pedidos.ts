@@ -82,6 +82,10 @@ export class Pedidos {
 
             console.log(theme.error(" Algo de errado ocorreu! Tente novamente! "));
 
+            console.log();
+
+            console.log(theme.error(` ${e.message}`));
+
         }
     
         console.log();

@@ -60,10 +60,10 @@ export class Artistas {
 
         console.log();
 
-        const nome : string = await read_string(" Insira o Nome do Artista: ")
-        const cpf  : string = await read_string(" Insira o CPF do Artista (se houver): ")
-        const cnpj : string = await read_string(" Insira o CNPJ do Artista (se houver): ")
-        const data_nascimento: string = await read_string(" Insira a Data de Nascimento (dd/mm/yyyy): ")
+        const nome = await read_string(" Insira o Nome do Artista: ")
+        const cpf  = await read_string(" Insira o CPF do Artista (se houver): ")
+        const cnpj = await read_string(" Insira o CNPJ do Artista (se houver): ")
+        const data_nascimento = await read_string(" Insira a Data de Nascimento (dd/mm/yyyy): ")
 
         console.log();
 
@@ -81,6 +81,10 @@ export class Artistas {
         } catch(e: any) {
 
             console.log(theme.error(" Algo de errado ocorreu! Tente novamente! "));
+
+            console.log();
+
+            console.log(theme.error(` ${e.message}`));
 
         }
 

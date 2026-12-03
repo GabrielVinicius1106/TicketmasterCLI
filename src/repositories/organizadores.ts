@@ -55,9 +55,9 @@ export class Organizadores {
 
         console.log();
 
-        const nome     : string = await read_string(" Insira o Nome do Organizador: ")
-        const cnpj     : string = await read_string(" Insira o CNPJ do Organizador: ")
-        const telefone : string = await read_string(" Insira o Telefone do Organizador: ")
+        const nome     = await read_string(" Insira o Nome do Organizador: ")
+        const cnpj     = await read_string(" Insira o CNPJ do Organizador: ")
+        const telefone = await read_string(" Insira o Telefone do Organizador: ")
 
         console.log();
 
@@ -71,6 +71,10 @@ export class Organizadores {
         } catch(e: any) {
 
             console.log(theme.error(" Algo de errado ocorreu! Tente novamente! "));
+
+            console.log();
+
+            console.log(theme.error(` ${e.message}`));
 
         }
 

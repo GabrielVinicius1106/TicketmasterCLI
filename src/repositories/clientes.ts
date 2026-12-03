@@ -58,10 +58,10 @@ export class Clientes {
 
         console.log();
 
-        const nome : string = await read_string(" Insira o Nome do Cliente: ")
-        const email: string = await read_string(" Insira o Email do Cliente: ")
-        const senha: string = await read_string(" Insira a Senha do Cliente: ")
-        const data_nascimento: string = await read_string("Insira a Data de Nascimento (dd/mm/yyyy): ")
+        const nome   = await read_string(" Insira o Nome do Cliente: ")
+        const email  = await read_string(" Insira o Email do Cliente: ")
+        const senha  = await read_string(" Insira a Senha do Cliente: ")
+        const data_nascimento = await read_string("Insira a Data de Nascimento (dd/mm/yyyy): ")
         
         console.log();
         
@@ -78,6 +78,10 @@ export class Clientes {
         } catch(e: any) {
 
             console.log(theme.error(" Algo de errado ocorreu! Tente novamente! "));
+
+            console.log();
+
+            console.log(theme.error(` ${e.message}`));
 
         }
 

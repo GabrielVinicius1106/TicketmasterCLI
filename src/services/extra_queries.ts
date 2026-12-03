@@ -34,7 +34,7 @@ export async function list_artists_and_their_events(){
             
             const { nome, data_apresentacao, horario_apresentacao, titulo } =  item
             
-            console.log(`${nome.padEnd(32)} | ${data_apresentacao.toLocaleDateString().padEnd(20)} | ${horario_apresentacao.toString().padEnd(24)} | ${titulo.padEnd(32)}`);
+            console.log(`${nome.padEnd(32)} | ${data_apresentacao.toLocaleDateString('PT-BR').padEnd(20)} | ${horario_apresentacao.toString().padEnd(24)} | ${titulo.padEnd(32)}`);
         }
 
     } else {
@@ -79,7 +79,7 @@ export async function list_orders_still_in_the_cart(){
             
             const { nome, codigo_pedido, data_abertura, total, qntd_ingressos } =  item
             
-            console.log(`${nome.padEnd(32)} | ${codigo_pedido.toString().padEnd(12)} | ${data_abertura.toLocaleDateString().padEnd(16)} | ${theme.success(brlFormatter.format(total).padEnd(12))} | ${qntd_ingressos.toString().padEnd(14)}`);
+            console.log(`${nome.padEnd(32)} | ${codigo_pedido.toString().padEnd(12)} | ${data_abertura.toLocaleDateString('PT-BR').padEnd(16)} | ${theme.success(brlFormatter.format(total).padEnd(12))} | ${qntd_ingressos.toString().padEnd(14)}`);
         }
 
     } else {
@@ -126,7 +126,7 @@ export async function list_all_customers_and_their_orders(){
             
             const { nome, codigo_pedido, data_abertura, data_fechamento, total, qntd_ingressos } =  item
             
-            console.log(`${nome.padEnd(32)} | ${codigo_pedido? codigo_pedido.toString().padEnd(12) : '---'.padEnd(12)} | ${data_abertura ? data_abertura.toLocaleDateString().padEnd(16) : '---'.padEnd(16)} | ${data_fechamento ? data_fechamento.toLocaleDateString().padEnd(18) : '---'.padEnd(18)} | ${total ? theme.success(brlFormatter.format(total).padEnd(12)) : brlFormatter.format(0).padEnd(12)} | ${qntd_ingressos ? qntd_ingressos.toString().padEnd(14) : '0'.padEnd(14)}`);
+            console.log(`${nome.padEnd(32)} | ${codigo_pedido? codigo_pedido.toString().padEnd(12) : '---'.padEnd(12)} | ${data_abertura ? data_abertura.toLocaleDateString('PT-BR').padEnd(16) : '---'.padEnd(16)} | ${data_fechamento ? data_fechamento.toLocaleDateString('PT-BR').padEnd(18) : '---'.padEnd(18)} | ${total ? theme.success(brlFormatter.format(total).padEnd(12)) : brlFormatter.format(0).padEnd(12)} | ${qntd_ingressos ? qntd_ingressos.toString().padEnd(14) : '0'.padEnd(14)}`);
         }
 
     } else {

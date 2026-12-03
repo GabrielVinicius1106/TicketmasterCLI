@@ -64,11 +64,11 @@ export class Apresentacoes {
             return
         }
 
-        const codigo_artista = await select_artistas(" Selecione o Artista: ")
+        const codigo_artista       = await select_artistas(" Selecione o Artista: ")
 
         const horario_apresentacao = await read_string(" Insira o Horário de Apresentação (hh:mm): ")
 
-        const data_apresentacao = await get_data_evento(codigo_evento)
+        const data_apresentacao    = await get_data_evento(codigo_evento)
 
         console.log();
         
@@ -81,6 +81,10 @@ export class Apresentacoes {
         } catch(e: any) {
 
             console.log(theme.error(" Algo de errado ocorreu! Tente novamente! "));
+
+            console.log();
+
+            console.log(theme.error(` ${e.message}`));
 
         }
     
